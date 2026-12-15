@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-031752-8FF6-SumDividesDivisorSumOfProduct",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7d92906a80e4191a6a080ceb4495766389a178ec2bbd57fd047fd2d5c24a575d",
+      "source": {
+        "revision": "5e6f2511537dbda97fbdbcce76b4cd2dd1a47297",
+        "path": "README.md",
+        "sha256": "3fca82f426cf38ee77d6b03229b904f2d7bacaeacde7ed56a4c27f22c384913f",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Section 4, Conjecture 4.7, p. 16 of arXiv v9. The conjecture is dated 29 September 2014.",
+        "prior_credit": "Zhi-Wei Sun posed the conjecture and gave the example in Remark 4.7. The remark also points to his OEIS entry A248008 for data."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $m$, there exists a positive integer $n$ such that $m+n$ divides $\\sigma(mn)$.",
+          "title": "Sun’s Conjecture 4.7 on divisibility of the divisor sum of a product",
+          "value": "Formalizing the conjecture makes the existence claim precise for every positive integer and fixes the divisor-sum convention used in the divisibility test."
+        },
+        "zh": {
+          "statement": "对每个正整数 $m$，都存在一个正整数 $n$，使得 $m+n$ 整除 $\\sigma(mn)$。",
+          "title": "孙智伟猜想 4.7（两数之积的约数和能被两数之和整除）",
+          "value": "形式化明确了猜想覆盖每一个正整数，并固定了整除条件中约数和函数的定义。"
+        }
+      }
+    }
+  }
 }
