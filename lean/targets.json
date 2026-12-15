@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7d92906a80e4191a6a080ceb4495766389a178ec2bbd57fd047fd2d5c24a575d",
-      "source": {
-        "revision": "5e6f2511537dbda97fbdbcce76b4cd2dd1a47297",
-        "path": "README.md",
-        "sha256": "3fca82f426cf38ee77d6b03229b904f2d7bacaeacde7ed56a4c27f22c384913f",
-        "authors": [
-          "Zhi-Wei Sun"
-        ],
-        "locator": "Section 4, Conjecture 4.7, p. 16 of arXiv v9. The conjecture is dated 29 September 2014.",
-        "prior_credit": "Zhi-Wei Sun posed the conjecture and gave the example in Remark 4.7. The remark also points to his OEIS entry A248008 for data."
-      },
       "reading": {
         "en": {
           "statement": "For every positive integer $m$, there exists a positive integer $n$ such that $m+n$ divides $\\sigma(mn)$.",
@@ -35,7 +23,43 @@
           "title": "孙智伟猜想 4.7（两数之积的约数和能被两数之和整除）",
           "value": "形式化明确了猜想覆盖每一个正整数，并固定了整除条件中约数和函数的定义。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "m=1 在全称范围内，n=1 在见证的候选范围内。m=0 不触发蕴含式的结论，n=0 不能成为见证。若 mn=1，正约数集合为 {1}，相应地 σ(1)=1。m+n 始终至少为 2。",
+        "correspondence": {
+          "conclusion": "给定任意合格的 m，存在至少一个容许依赖 m 的 n，使 m+n 整除 σ(mn)，即 σ(mn) 是 m+n 的整数倍。",
+          "correspondence": "README 第 5 行与管理端中英题面采取全称 m、存在 n 的顺序，第 13 行与双语定义均取全部正约数之和。Target 第 4–5 行以自然数及正性条件表示正整数，使用 (m + n) ∣ ArithmeticFunction.sigma 1 (m * n) 对应原式。",
+          "definitions": "对正整数 k，σ(k) 是 k 的全部正约数之和，每个正约数计一次。ArithmeticFunction.sigma 1 在自然数参数处将各约数的一次幂相加。原文的 k 对应函数的取值参数，本题取 k=mn。",
+          "hypotheses": "m 取任意正整数。存在量词中的 n 也须为正整数。这两个正性条件保证 mn>0 且 m+n≥2。",
+          "reviewer": "site-review-jO2yaxbiQLkzaJToVIyuiKCEGA5g6vDuI7P4-i_MYZA",
+          "scope": "范围为猜想 4.7 的单一存在性命题及备注 4.7 的实例和数据出处。量词允许 m 与 n 相等，允许任意大小的正整数，也允许两数有公因数。该式没有数列、排列、循环闭合边或素性条件。https://arxiv.org/pdf/1309.1679v9#page=16",
+          "source_statement": "孙智伟《Some new problems in additive combinatorics》arXiv:1309.1679v9 第 4 节，PDF 及印刷页码均为第 16 页。原文为 “Conjecture 4.7. (2014-09-29) Let m be any positive integer. Then m+n divides σ(mn) for some n ∈ ℤ⁺, where σ(k) refers to the sum of all positive divisors of k.” https://arxiv.org/pdf/1309.1679v9#page=16"
+        },
+        "dependencies": "Target 导入 Mathlib，以 ℕ 的正性、加法、乘法、整除及 ArithmeticFunction.sigma 表达命题。该约数和使用自然数正约数上的有限求和。冻结文件定义闭合的 Prop。",
+        "domains": "m 和 n 属于 ℤ⁺，以满足 0 < m 和 0 < n 的 ℕ 元素表示。乘积、和、约数和及整除均在自然数域解释。",
+        "evidence": {
+          "audit_sha256": "ca8f57026c32e514852335aae364fd2f38f566440ff2bf1864d8251dc55b7ce3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8cb64bb605e33b956e62c5c216f91cbd01e73d701cb71a697ecad97604098870"
+        },
+        "nonvacuity": "备注 4.7 给 m=4、n=6。24 的正约数为 1、2、3、4、6、8、12、24，和为 60，且 10 整除 60。这核对了原猜想的一个实例。https://arxiv.org/pdf/1309.1679v9#page=16",
+        "preparer": "site-publication-5e6f2511537dbda97fbdbcce76b4cd2dd1a47297",
+        "reviewer": "site-review-jO2yaxbiQLkzaJToVIyuiKCEGA5g6vDuI7P4-i_MYZA",
+        "source_sha256": "3fca82f426cf38ee77d6b03229b904f2d7bacaeacde7ed56a4c27f22c384913f",
+        "target_digest": "7d92906a80e4191a6a080ceb4495766389a178ec2bbd57fd047fd2d5c24a575d"
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Section 4, Conjecture 4.7, p. 16 of arXiv v9. The conjecture is dated 29 September 2014.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed the conjecture and gave the example in Remark 4.7. The remark also points to his OEIS entry A248008 for data.",
+        "revision": "5e6f2511537dbda97fbdbcce76b4cd2dd1a47297",
+        "sha256": "3fca82f426cf38ee77d6b03229b904f2d7bacaeacde7ed56a4c27f22c384913f"
+      },
+      "state": "ready",
+      "target_digest": "7d92906a80e4191a6a080ceb4495766389a178ec2bbd57fd047fd2d5c24a575d"
     }
   }
 }
