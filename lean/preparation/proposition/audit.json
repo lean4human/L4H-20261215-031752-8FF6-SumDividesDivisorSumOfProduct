@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m = 0 使前件 0 < m 为假，因此该分支无需给 n。负整数不在 ℕ 中。m = 1 是最小有效参数，取 n = 2 时 σ(1·2) = 1+2 = 3 = 1+2，故第一个有效参数确实有见证。全称域没有上界。",
+      "clause": "positive-parameter",
+      "conclusion": "每个 m ≥ 1 都产生一个存在性义务，即找 n ≥ 1 使 m+n 整除 σ(mn)。若原文断言成立，把对应的正整数 n 读作自然数即可满足该 m 的 Lean 后件。反向把 Lean 的正自然数 m、n 读作整数，即得到同一 m 的原文断言。",
+      "definitions": "原文的正整数域 ℤ⁺ 与集合 {m ∈ ℕ | 0 < m} 经自然数到整数的嵌入一一对应。每个大于零的整数有唯一自然数代表，嵌入也保持严格序，因此在这两个域上逐一取 m 给出相同的全称范围。",
+      "dependencies": "此条用 ℕ 上的严格序把 0 < m 等同于 1 ≤ m，用蕴含式把见证义务限于此域，并用自然数嵌入整数保持正性来对齐纸面量词。对每个允许的 m，后件由正见证和整除条款共同给定。",
+      "hypotheses": "对外层参数 m 的唯一题设是 0 < m，后件的 0 < n 约束内层见证。素性、奇偶性、与 n 互素及大小上界均不属于 m 的题设，因此合数 m = 4 与素数 m = 2 一样在量化范围内。",
+      "nonvacuity": "备注 4.7 的 m = 4 满足 0 < 4，故其后件必须实际成立。取 n = 6，得到 mn = 24、m+n = 10，且 σ(24) = 1+2+3+4+6+8+12+24 = 60 = 10·6。这是外层量词内的一个具体实例。",
+      "quantifiers": "原文的 any positive integer 先对每个正整数 m 全称量化，随后才对该 m 要求存在满足条件的 n。Lean 写成 ∀ m : ℕ, 0 < m → ∃ n : ℕ, 0 < n ∧ (m + n) ∣ ArithmeticFunction.sigma 1 (m * n)，所以每次选取见证时 m 已固定，n 可以随 m 变化。",
+      "scope_and_credit": "README 第 5 行与 Target 第 4 行保留孙智伟于 2014 年 9 月 29 日提出的猜想 4.7 对所有正整数 m 的要求。备注 4.7 归给孙智伟的 m = 4 实例对应这个全称范围中的一个参数。https://arxiv.org/pdf/1309.1679v9#page=16",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 0 的正性合取为假，无法成为见证。n = 1 是合法候选，例如 m = 2 时 σ(2·1) = 3 = 2+1，所以它在该例中也是见证。m = n = 1 在正性条件内，但因 2 ∤ σ(1) = 1 而不满足整除条件。",
+      "clause": "positive-witness",
+      "conclusion": "对每个正 m，只要某个正 n 同时通过题设的整除检查，该 m 的存在性结论即成立。例如 m = 1 时 n = 2 和 n = 3 都是见证，因为 σ(2) = 3 = 1+2，且 σ(3) = 4 = 1+3。",
+      "definitions": "原文 n ∈ ℤ⁺ 对应 Lean 的 n : ℕ 与 0 < n 的合取项。正整数见证可唯一读作正自然数，正自然数也可读回正整数。对于这个 n，合取的第二项以它同时构造 m+n 和 mn。",
+      "dependencies": "∃ n 的位置依赖外层正参数 m。自然数严格序表达 n ≥ 1，合取绑定正性与整除关系。判断一个正候选能否成为见证还需要用该 n 计算乘积的正约数和及两数之和的整除关系。",
+      "hypotheses": "只有在 m ≥ 1 的分支才要求选取见证，见证须满足 n ≥ 1。候选 n 可以是合数、与 m 有公因数或等于 m，也可大于或小于 m。比如 m = 4、n = 6 时 gcd(4,6) = 2，该对仍满足整除式。",
+      "nonvacuity": "对 m = 4，备注的 n = 6 是正整数且 4·6 = 24、4+6 = 10。由 σ(24) = 60 = 10·6，同一个 n = 6 使 0 < n 与整除式同时为真。这里 n 的数值恰与整数商相同，两者在量词中各有独立含义。",
+      "quantifiers": "固定任意满足 0 < m 的 m 后，断言存在一个自然数 n，使 0 < n 和整除式同时成立。两项合取处在同一个 ∃ n 的作用域内，因此必须由同一个 n 满足。各 m 可各取其见证，且存在量词允许同一 m 有多个见证。",
+      "scope_and_credit": "README 第 5 行与 Target 第 5 行的存在式对应孙智伟猜想 4.7 中的 some n ∈ ℤ⁺。n = 6 是他在备注 4.7 中对 m = 4 给出的见证，OEIS A248008 是备注指向的数据出处。https://arxiv.org/pdf/1309.1679v9#page=16 https://oeis.org/A248008",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 m = 1 时 k = n，当 n = 1 时 k = m。当两者均为 1，k = 1 仍可代入 σ，值为 1。m、n 中任一个为零便可能产生 k = 0，而正性前提和见证条件将这种输入排除在有效候选对之外。",
+      "clause": "product",
+      "conclusion": "对每个候选对，右端取 σ(mn) 的单次函数值。例如 m = 4、n = 6 时先得乘积 24，再得 σ(24) = 60。把函数拆到两个因子上会得到 σ(4)σ(6) = 7·12 = 84，与原式的 60 不等。",
+      "definitions": "原文 σ(mn) 中相邻书写的 mn 是普通整数乘积。Target 用自然数 m * n 作 ArithmeticFunction.sigma 1 的实参，且将自然数乘积嵌入整数得到 m 与 n 的整数乘积。因此对每对正 m、n，原文和 Lean 都取同一个 k 的正约数之和。",
+      "dependencies": "自然数乘法在 m,n ≥ 1 上给出正整数乘积，且嵌入整数后保持乘积。该乘积为后续有限正约数求和提供参数，整个计算对 m、n 的互素性无要求。",
+      "hypotheses": "0 < m 与 0 < n 蕴含 m ≥ 1、n ≥ 1，故 mn ≥ 1，落在原文定义 σ 的正整数域。即使 m 与 n 有公因数，仍以其完整乘积计算，备注的 4、6 满足这一情形。",
+      "nonvacuity": "备注中 m = 4、n = 6，乘积为 24，加和为 10。乘积确定的正因子对是 (1,24)、(2,12)、(3,8)、(4,6)，故 σ(24) = 60。若将 10 用作函数参数，所得正约数和是 1+2+5+10 = 18，与此例的右端有别。",
+      "quantifiers": "在每个正 m 的存在式内，对同一个正候选 n 计算 k = mn，然后将 k 代入 σ。乘积 k 由 m 和 n 唯一确定，无需另选一个 k。本条的乘法和整除式左端的加法都使用已绑定的 m、n。",
+      "scope_and_credit": "README 第 5 行的 $\\sigma(mn)$ 与 Target 第 5 行的 (m * n) 对应孙智伟猜想 4.7 里的函数参数。备注 4.7 给出的 4·6 对应同一乘积位置。https://arxiv.org/pdf/1309.1679v9#page=16",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = 1 时区间只有 d = 1，端点重合仍只计一次，故 σ(1) = 1。k = 4 时正约数为 1、2、4，平方根 2 也只计一次，故 σ(4) = 7。k = 0 由 mn ≥ 1 排除。",
+      "clause": "divisor-sum",
+      "conclusion": "对每个有效 k，原文和 Target 都将 d = 1、d = k 及其间满足整除条件的 d 各计一次，得到完全相同的 σ(k)。例如 k = 12 时算得 1+2+3+4+6+12 = 28，合数约数 4、6、12 均按其数值计入。",
+      "definitions": "对 k ≥ 1，k 的自然数约数有限集合 Nat.divisors k 恰由满足 1 ≤ d ≤ k 且 d ∣ k 的自然数 d 组成，与原文的正约数一一对应。ArithmeticFunction.sigma 1 k 求和的每项是 d^1 = d，其中 1 为指数，因此函数值恰是原文定义的正约数总和。",
+      "dependencies": "Mathlib 的 ArithmeticFunction.sigma 以自然数 Nat.divisors 上的有限求和计算约数幂和。这里使用正乘积 k、有界的正约数集合及恒等式 d^1 = d，于是每项及求和范围分别对应原文的约数数值与全体正约数。",
+      "hypotheses": "目标只对 k = mn 使用 σ，而 m,n ≥ 1 保证 k ≥ 1。对于正 k，若 d 为其正约数，则 k = d·q 且 q ≥ 1，故 d ≤ k。这个上界使题面的全部正约数构成有限集合，求和也覆盖合数 k。",
+      "nonvacuity": "取备注的 k = 4·6 = 24。每个因子对的较小因子至多为 √24，从 1 至 4 分别配得 24、12、8、6，因此 σ(24) = 1+2+3+4+6+8+12+24 = 60。d = 5 因 24 = 5·4+4 无法整除 k，故不在求和中。",
+      "quantifiers": "原文以任意正整数 k 定义 σ(k)，每个满足 1 ≤ d ≤ k 且 d ∣ k 的整数 d 都进入该 k 的有限求和一次。冻结命题中 k 在每个候选对内固定为 mn，因而定义适用于同一对正 m、n。",
+      "scope_and_credit": "README 第 13 行与 Target 第 5 行的 ArithmeticFunction.sigma 1 对应孙智伟在猜想 4.7 末句指定的约数和定义。备注 4.7 给出 σ(24) = 60 的实例，文献 [10] 所列 OEIS A248008 是相关数据出处。https://arxiv.org/pdf/1309.1679v9#page=16 https://arxiv.org/pdf/1309.1679v9#page=18 https://oeis.org/A248008",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小可能除数为 m+n = 2，只在 m = n = 1 时取得。此时 σ(1) = 1，故商不存在，该候选对失败。m = 1、n = 2 则满足 σ(2) = 3 = (1+2)·1，说明商 q = 1 可以出现。",
+      "clause": "divisibility",
+      "conclusion": "每个 m 的有效见证 n 都使正约数和恰为 m+n 的正整数倍。对备注的 m = 4、n = 6，对应式是 60 = 10·6，所以 10 ∣ 60。把 60 放到除数一侧会要求 60 ∣ 10，而 10 除以 60 的余数是 10，显示方向不可交换。",
+      "definitions": "Lean 在 ℕ 中将 a ∣ b 表示为存在自然数 q 满足 b = a·q。这里 a = m+n，b = σ(mn)。将该等式嵌入整数得到原文的整数整除。反向若有整数商 q，由 a > 0 及 b > 0 可知 q > 0，故该 q 有自然数代表，仍满足 Lean 的等式。",
+      "dependencies": "自然数加法确定除数 m+n，乘法与 ArithmeticFunction.sigma 1 确定被除数 σ(mn)，而自然数整除用乘法等式提供商。正性与自然数嵌入整数保持加法、乘法共同给出原文整除和 Lean 整除的双向对应。",
+      "hypotheses": "m,n ≥ 1 蕴含 a = m+n ≥ 2 且 mn ≥ 1。由于 k = mn 自身是正约数，b = σ(k) ≥ k ≥ 1。这两项正性保证整除时商为正，并保证以余数为零检验此关系时使用的是正除数。",
+      "nonvacuity": "备注的 (m,n) = (4,6) 给出 σ(24) = 60，且 60 除以 m+n = 10 的商为 6、余数为 0。对照同一 m 的 n = 1，σ(4) = 7 而 7 = 5·1+2，余数 2 使 5 ∤ 7，所以正性本身不会使整除关系自动成立。",
+      "quantifiers": "对每个正 m，正见证 n 须使 (m+n) ∣ σ(mn)。将整除展开后，顺序为对每个 m ≥ 1，存在 n ≥ 1，且对该对 m、n 存在 q ∈ ℕ 使 σ(mn) = (m+n)q。n 是题设的配对见证，q 是同一对数的商。",
+      "scope_and_credit": "README 第 5 行与 Target 第 5 行的整除公式对应孙智伟猜想 4.7 的结论。10 ∣ 60 是他在备注 4.7 给出的实例，相关数据引向 OEIS A248008。实例给出 m = 4 时的见证，猜想断言覆盖每个正 m。https://arxiv.org/pdf/1309.1679v9#page=16 https://oeis.org/A248008",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8cb64bb605e33b956e62c5c216f91cbd01e73d701cb71a697ecad97604098870",
+  "repository": "lean4human/L4H-20261215-031752-8FF6-SumDividesDivisorSumOfProduct",
+  "reviewer_operation": "site-review-jO2yaxbiQLkzaJToVIyuiKCEGA5g6vDuI7P4-i_MYZA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原评审对固定 PDF 的核对记录涵盖首页、第 15–16 页和第 18 页。19 页 PDF 的 SHA-256 为 585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417，与 identity.json 一致。首页确认作者、题名、期刊卷期与 134–155 页书目页码，以及 arXiv v9 的 2020 年 3 月 2 日版次日期。第 15 页的节标题为 Conjectures involving Addition and Divisibility。第 16 页的原句经换行和数学记号排版归一后与 source-item.json 的 quotation 逐词一致，题号和题注日期同为 4.7、2014-09-29。备注 4.7 给出 4+6 整除 σ(4×6)=60 的实例，第 18 页文献 [10] 确认孙智伟的 OEIS A248008 数据引文。所核对的材料仅支持原猜想与实例、数据的归属。固定原文目录中另有猜想 3.9 的圆排列档案，其成果归属该题。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=15 https://arxiv.org/pdf/1309.1679v9#page=16 https://arxiv.org/pdf/1309.1679v9#page=18 https://oeis.org/A248008\n\n实际管理快照 admin-current.json 等于 registered-context.json 的 body。永久题号为 L4H-20261215-031752-8FF6-SumDividesDivisorSumOfProduct，内部编号为 6b20b160de896e54160f8ff6，登记修订为 1。review-context.json 与 coordinates.json 相同，也与 review-entry.original.json 去除操作标识后的内容相同，记录来源提交 5e6f2511537dbda97fbdbcce76b4cd2dd1a47297 及 awaiting_review 状态。README 第 1 行标题去除标题标记后，与第 5、9、13 行一起逐字对应管理题面及英文翻译的标题、陈述、来源和假设。Target.lean 与管理端 leanStatement 解码后的 UTF-8 字节完全一致，含末尾换行。重算 SHA-256 为 7d92906a80e4191a6a080ceb4495766389a178ec2bbd57fd047fd2d5c24a575d，与审核坐标一致。\n\n中英管理题面都将 m 置于全称、n 置于内层存在量词，整除方向均从 m+n 到 σ(mn)，乘积在约数和内。两种语言的定义均计入 k 的所有正约数。管理登记将孙智伟和 2014 年记在原猜想角色 original-conjecture 下。备注及 OEIS 两条均保留普通引文，分类为数论、研究论文、猜想，登记类型为 open-question。原文和管理记录均无额外数学假设，无循环闭合边或素性要求。备注的单例只支撑该取值，数据引文沿用普通引用角色。\n\n对每个正整数 m，原文中的见证 n 经正整数与正自然数的一一对应进入 Lean。由于 m,n≥1，乘积 k=mn≥1，自然数乘法与整数乘法在嵌入下相同。ArithmeticFunction.sigma 1 k 与原文都恰好将每个满足 1≤d≤k 且 d∣k 的 d 相加一次，其中 d^1=d。若原文有 σ(k)=(m+n)q 的整数商，则 σ(k)≥k≥1 且 m+n≥2，故 q≥1 且可用自然数表示，得到 Lean 的整除和内层合取。若 Lean 给出正见证及自然数商，将相关等式嵌入整数即得原文整除。m=0 时 Lean 的蕴含前件为假，n=0 时见证的合取为假，因此两向对应精确覆盖原文的正整数域。\n\n原评审记录的限定查重回执中，按猜想号 q-5、完整题名 sun-4.7、论文题名 paper-title 及 arXiv 编号 paper-arxiv 的四条搜索均为 HTTP 200，候选列表为空且无下一页。此结论限于该回执覆盖的查询。按已受理样例采用 proposal 与 audit 的字段结构，双语 reading 各含三项纯文字，五条锚点均逐字核对。本次结论基于静态来源与目标对应性审查。",
+  "source_digest": "3fca82f426cf38ee77d6b03229b904f2d7bacaeacde7ed56a4c27f22c384913f",
+  "target_id": "proposition"
+}
